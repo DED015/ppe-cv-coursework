@@ -1,0 +1,35 @@
+{
+  "description": "Эталонная разметка контрольных видеороликов со стройплощадок для оценки видеоаналитики",
+  "videos": [
+    {
+      "filename": "clip_01_general_site.mp4",
+      "source_url": "https://www.pexels.com/...",
+      "license": "Pexels License (Free to use)",
+      "duration_sec": 30.0,
+      "fps": 30.0,
+      "danger_zone_normalized": [
+        [0.05, 0.25],
+        [0.95, 0.25],
+        [0.95, 0.98],
+        [0.05, 0.98]
+      ],
+      "required_ppe": ["helmet", "vest", "gloves", "goggles"],
+      "ground_truth_incidents": [
+        {
+          "worker_label": "worker_left",
+          "ppe_missing": "gloves",
+          "start_sec": 4.0,
+          "end_sec": 18.5,
+          "notes": "Рабочий в опасной зоне работает без защитных перчаток"
+        }
+      ],
+      "occlusion_events": [
+        {
+          "start_sec": 10.2,
+          "end_sec": 11.0,
+          "notes": "Кратковременное перекрытие рабочего колонной - не должно вызывать ложную тревогу"
+        }
+      ]
+    }
+  ]
+}

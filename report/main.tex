@@ -1,0 +1,531 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{report}
+
+% ================================================================
+% Шаблон курсовой работы РУТ (МИИТ), 2026
+% Overleaf: https://www.overleaf.com/project
+% Загрузите ZIP целиком, выберите Compiler → XeLaTeX и Main document → main.tex.
+% BibTeX запускается автоматически. Локально: latexmk -xelatex main.tex.
+% Перед началом работы измените реквизиты титульного листа ниже.
+% ================================================================
+
+% ---------- Реквизиты титульного листа ----------
+\newcommand{\CourseworkTopic}{РАЗРАБОТКА КОМПЛЕКСНОГО МУЛЬТИМОДАЛЬНОГО ПАЙПЛАЙНА ВИДЕОАНАЛИТИКИ ДЛЯ АВТОМАТИЧЕСКОГО КОНТРОЛЯ ПРИМЕНЕНИЯ СРЕДСТВ ИНДИВИДУАЛЬНОЙ ЗАЩИТЫ НА СТРОИТЕЛЬНЫХ ПЛОЩАДКАХ}
+\newcommand{\StudentFullName}{Фамилия Имя Отчество}
+\newcommand{\StudentGroup}{Номер группы}
+\newcommand{\SupervisorFullName}{Фамилия И. О.}
+\newcommand{\SupervisorPosition}{Должность, учёная степень и звание}
+\newcommand{\WorkYear}{2026}
+
+% ---------- Язык, кодировка и шрифты ----------
+\usepackage{iftex}
+\RequireXeTeX
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelprovide[import,main]{russian}
+% На Overleaf доступен Times New Roman. Локальная замена совместима по метрикам.
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}[Ligatures=TeX]%
+}{%
+  \setmainfont{Liberation Serif}[Ligatures=TeX]%
+}
+\AtBeginDocument{\typeout{Coursework main font: \fontname\font}}
+\setmonofont{Liberation Mono}
+
+% ---------- Математика ----------
+\usepackage{amsmath,amsthm,amssymb}
+
+% ---------- Страница и абзацы ----------
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm,footskip=10mm]{geometry}
+\usepackage{fontsize}
+\changefontsize[16.8pt]{14pt}
+\renewcommand{\footnotesize}{\fontsize{12}{14.4pt}\selectfont}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\setlength{\parindent}{12.5mm}
+\setlength{\parskip}{0pt}
+\tolerance=1400
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfootoffset[L]{15mm}%
+  \fancyfoot[C]{\normalfont\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{plain}
+
+% ---------- Таблицы, рисунки и подписи ----------
+\usepackage{array,tabularx,multirow,makecell}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{gostdash}{\space\textemdash\space}
+\DeclareCaptionFont{coursecaption}{\setstretch{1}\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\captionsetup{font={normalfont,small,coursecaption},labelfont=normalfont,labelsep=gostdash,skip=6pt}
+\captionsetup[figure]{name=Рисунок,justification=centering,position=bottom}
+\captionsetup[table]{name=Таблица,justification=raggedright,singlelinecheck=false,position=top}
+\captionsetup[lstlisting]{justification=raggedright,singlelinecheck=false,position=top}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+% ---------- Списки ----------
+\usepackage{enumitem}
+\setlist{itemsep=0pt,topsep=4pt,parsep=0pt}
+\setlist[itemize,1]{leftmargin=*,labelindent=12.5mm,label=\textemdash}
+\setlist[enumerate,1]{leftmargin=*,labelindent=12.5mm,label=\arabic*),ref=\arabic*}
+\setlist[description]{font=\normalfont}
+
+% ---------- Цвета и листинги программного кода ----------
+% Для экранной версии замените следующую команду на \CourseworkColortrue.
+% В версии для нормоконтроля весь набранный текст чёрный и ссылки активны.
+\newif\ifCourseworkColor
+\CourseworkColorfalse
+\usepackage{xcolor}
+\newcommand{\CourseTextColor}[2]{%
+  \ifCourseworkColor\definecolor{#1}{HTML}{#2}\else\colorlet{#1}{black}\fi}
+\CourseTextColor{codekeyword}{572790}
+\CourseTextColor{codecomment}{286140}
+\CourseTextColor{codestring}{98401D}
+\CourseTextColor{codenumber}{555B66}
+\CourseTextColor{linkcolor}{174A91}
+\CourseTextColor{citecolor}{186049}
+\CourseTextColor{urlcolor}{633780}
+\ifCourseworkColor
+  \definecolor{codeframe}{HTML}{BBC2CC}
+  \definecolor{codebackground}{HTML}{F5F7FA}
+\else
+  \colorlet{codeframe}{black}
+  \colorlet{codebackground}{white}
+\fi
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Листинг}
+\lstset{
+  basicstyle=\fontsize{12}{14.4pt}\selectfont\ttfamily,
+  keywordstyle=\color{codekeyword}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring}\itshape,
+  numbers=left,
+  numberstyle=\footnotesize\color{codenumber},
+  stepnumber=1,
+  numbersep=8pt,
+  xleftmargin=1.7em,
+  xrightmargin=0.25em,
+  frame=single,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebackground},
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=t
+}
+
+% ---------- Заголовки и содержание ----------
+\usepackage{titlesec}
+\usepackage{tocloft}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{\arabic{section}}
+
+\newcommand{\CourseHeadingStyle}{\normalfont\normalsize\bfseries
+  \hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\titleformat{\chapter}{\CourseHeadingStyle\filcenter}{\thechapter}{1em}{}
+\titlespacing{\chapter}{0pt}{0pt}{1em}
+\titleformat{\section}{\CourseHeadingStyle}{\hspace*{12.5mm}\thesection}{0.75em}{}
+\titleformat{name=\section,numberless}{\CourseHeadingStyle\filcenter}{}{0pt}{}
+\titleformat{\subsection}{\CourseHeadingStyle}{\hspace*{12.5mm}\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}{\CourseHeadingStyle}{\hspace*{12.5mm}\thesubsubsection}{0.75em}{}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1em}
+\setlength{\cftsubsubsecindent}{2em}
+\setlength{\cftsecnumwidth}{1.7em}
+\setlength{\cftsubsecnumwidth}{2.35em}
+\setlength{\cftsubsubsecnumwidth}{3.2em}
+\renewcommand{\cfttoctitlefont}{\hfill\CourseHeadingStyle}
+\renewcommand{\cftaftertoctitle}{\hfill\mbox{}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{1em}
+
+% ---------- Библиография и ссылки ----------
+% Стиль основан на gostd.bst из пакета bibstyles-ru (CTAN, версия 2026/09/06).
+% Он формирует подробные описания по ГОСТ Р 7.0.100-2018.
+\bibliographystyle{gost-r-7.0.100-2018}
+\usepackage{cite}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdfstartview=FitH,
+  colorlinks=true,
+  linktoc=all,
+  allcolors=linkcolor,
+  citecolor=citecolor,
+  urlcolor=urlcolor
+}
+% Номер источника в списке: «1.» вместо «[1]»
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\patchcmd{\thebibliography}{\chapter*{\bibname}}%
+  {\chapter*{\bibname}\addcontentsline{toc}{section}{\bibname}}{}%
+  {\PackageError{coursework}{Cannot link bibliography heading}{Check the report class.}}
+\renewcommand{\@openbib@code}{\advance\leftmargin\parindent}
+\AtBeginEnvironment{thebibliography}{\raggedright}
+\renewcommand{\@makefntext}[1]{%
+  \noindent\hspace*{12.5mm}\@makefnmark\enspace#1}
+\newcounter{courseappendix}
+\newcommand{\CourseAppendixCounter}[1]{%
+  \setcounter{#1}{0}%
+  \expandafter\def\csname the#1\endcsname{\CourseAppendixLetter.\arabic{#1}}%
+  \expandafter\def\csname theH#1\endcsname{appendix.\arabic{courseappendix}.\arabic{#1}}%
+}
+\newcommand{\CourseAppendix}[3]{%
+  \clearpage\phantomsection
+  \stepcounter{courseappendix}\def\CourseAppendixLetter{#1}%
+  \forcsvlist{\CourseAppendixCounter}{figure,table,equation,lstlisting}%
+  \section*{ПРИЛОЖЕНИЕ #1}%
+  \begingroup
+    \def\@currentlabel{#1}\def\@currentlabelname{#2}\label{#3}%
+  \endgroup
+  \addcontentsline{toc}{section}{Приложение #1 (справочное). #2}%
+  \begin{center}
+    (справочное)\par\smallskip
+    {\CourseHeadingStyle\MakeUppercase{#2}\par}%
+  \end{center}%
+}
+\makeatother
+
+\begin{document}
+% 16,8 пт × 1,25 = 21 пт между базовыми линиями при основном кегле 14 пт.
+\setstretch{1.25}
+\setlength{\abovedisplayskip}{21pt}
+\setlength{\belowdisplayskip}{21pt}
+\setlength{\abovedisplayshortskip}{21pt}
+\setlength{\belowdisplayshortskip}{21pt}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\contentsname}{СОДЕРЖАНИЕ}
+
+% ================================================================
+% ТИТУЛЬНЫЙ ЛИСТ — встроен в основной документ, отдельный PDF не нужен
+% Заполните тему, полное имя, группу, сведения о руководителе и год.
+% Если для дисциплины утверждена своя форма титула, перенесите её реквизиты сюда.
+% ================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{singlespace}
+  \centering
+  {\bfseries МИНИСТЕРСТВО ТРАНСПОРТА РОССИЙСКОЙ ФЕДЕРАЦИИ\par}
+  \vspace{1em}
+  {\bfseries ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\par
+  «РОССИЙСКИЙ УНИВЕРСИТЕТ ТРАНСПОРТА»\par}
+  РУТ (МИИТ)\par
+  \vspace{1em}
+  {\fontsize{12}{16pt}\selectfont Высшая инженерная школа\par}
+
+  \vfill
+  {\fontsize{16}{20pt}\selectfont\bfseries КУРСОВАЯ РАБОТА\par}
+  \vspace{0.5em}
+  {\bfseries НА ТЕМУ:\par}
+  \vspace{0.5em}
+  {\bfseries \CourseworkTopic\par}
+  \vfill
+
+  \begin{flushright}
+    \begin{minipage}{0.58\textwidth}
+      \raggedleft
+      Выполнил: студент группы \StudentGroup\par
+      \StudentFullName\par
+      \vspace{1.5em}
+      Руководитель:\par
+      \SupervisorPosition\par
+      \SupervisorFullName\par
+    \end{minipage}
+  \end{flushright}
+
+  \vfill
+  {Москва \WorkYear~г.\par}
+  \end{singlespace}
+\end{titlepage}
+
+% ================================================================
+% АННОТАЦИЯ
+% ================================================================
+\setcounter{page}{2}
+\phantomsection
+\section*{АННОТАЦИЯ}
+\addcontentsline{toc}{section}{АННОТАЦИЯ}
+
+В аннотации укажите объект, цель, метод, основной результат и его применение. Назовите, что именно получено: например, расчётная модель, программа, набор экспериментальных данных или сравнительная оценка. Если есть измеримый результат, приведите его с единицей измерения или укажите контрольный критерий. Объём и состав аннотации определяет методичка дисциплины.
+
+Если по заданию нужен реферат по ГОСТ~7.32--2017, начните со сведений об объёме работы, количестве иллюстраций, таблиц, источников и приложений. Затем приведите 5--15 ключевых слов в именительном падеже, прописными буквами, и основной текст реферата. Сведения указывают по окончательной версии работы.
+
+\noindent\textbf{Ключевые слова:} КУРСОВАЯ РАБОТА, LATEX, РАСЧЁТ, ПРОГРАММА, ПРОВЕРКА
+
+Пример содержательного результата. Разработана функция расчёта среднего арифметического. На контрольном наборе из трёх значений получено $127{,}67$ при округлении до двух знаков. Отдельно проверена обработка пустого набора.
+
+% ================================================================
+% СОДЕРЖАНИЕ
+% Заголовки и номера страниц формируются автоматически при сборке.
+% ================================================================
+\clearpage
+\begingroup
+  \small
+  \hypersetup{allcolors=black}
+  \tableofcontents
+\endgroup
+
+% ================================================================
+% ОСНОВНОЙ ТЕКСТ
+% ================================================================
+\clearpage
+\phantomsection
+\section*{ВВЕДЕНИЕ}
+\addcontentsline{toc}{section}{ВВЕДЕНИЕ}
+
+Здесь обосновывают актуальность темы, формулируют цель и задачи, определяют объект и предмет исследования, кратко описывают структуру работы.
+
+Начните с конкретной проблемы и объясните, почему её решение важно для выбранной предметной области. Затем определите объект, то есть изучаемый процесс, систему или набор объектов, и предмет, то есть исследуемое свойство, метод или связь. Цель сформулируйте как результат, достижение которого можно проверить. Задачи должны показывать, как будет получен этот результат: от анализа исходных данных и выбора метода до проверки и интерпретации результатов.
+
+Укажите исходные данные, ограничения и критерий успеха, если они влияют на решение задачи. В конце покажите, как построена работа. Например, первый раздел задаёт требования, второй обосновывает метод, третий описывает реализацию и проверку.
+
+В работе рассматривается задача автоматизированного контроля применения средств индивидуальной защиты (каски, сигнального жилета, защитных перчаток и очков) на строительных площадках по видеопотоку камер наблюдения \cite{nath2020deep,rasouli2024smart}. Разработка пояснительной записки выполняется с соблюдением требований ГОСТ~7.32--2017 \cite{gost732} и ГОСТ~Р~7.0.100--2018 \cite{gost70100}. (Черновой каркас Дня~1; полный текст будет заполнен на Днях~5--6 после проведения экспериментов.)
+
+\clearpage
+\section{Постановка задачи}
+
+\subsection{Предметная область}
+Опишите предметную область и используемую терминологию. Ссылки на источники оформляются командой \verb|\cite{ключ}|, например \cite{gost70100}.
+
+Покажите, какие данные поступают на вход, что должно быть получено на выходе и какие ограничения действуют. Для вычислительной задачи укажите единицы измерения, допустимые значения входных параметров и обработку граничных случаев. Отдельно отметьте допущения, которые влияют на интерпретацию результата.
+
+\subsection{Цель и задачи курсовой работы}
+Сформулируйте общую цель, а затем раскройте её в перечне конкретных задач.
+
+Пример цели: разработать и проверить функцию расчёта среднего арифметического для непустого набора чисел. Задачи такой работы включают описание формулы, реализацию проверки входных данных и сравнение результата с ручным расчётом. Для каждой задачи заранее определите, каким результатом будет подтверждено её выполнение.
+
+\subsection{Актуальность}
+Обоснуйте практическую или научную значимость темы.
+
+Укажите, кому потребуется результат и какое решение он поможет принять. Подкрепите аргумент источником, наблюдением или характеристикой исходных данных. Приведите ограничения уже используемых методов, если они объясняют выбор темы.
+
+\subsection{Краткое заключение по разделу}
+Подведите итог постановки задачи. Укажите, какой вопрос будет рассмотрен в следующем разделе.
+
+\clearpage
+\section{Теоретическая часть и проектирование}
+
+В теоретической части изложите методы и модели для решения задачи. Дайте ссылки на заимствованные формулы и алгоритмы. Если подходов несколько, сравните их по критериям задачи и обоснуйте выбор. Для собственной модели укажите допущения, обозначения, единицы измерения и границы применимости.
+
+При проектировании опишите, какие данные поступают на вход, как их обрабатывают и что получают на выходе. Для программной работы схему алгоритма можно дополнить форматами данных и условиями проверок. Укажите последовательность действий, по которой читатель сможет воспроизвести метод.
+
+\subsection{Основные текстовые элементы}
+
+% Обычный текст, выделение, неразрывный пробел, кавычки и сноска.
+Абзацы разделяются пустой строкой. Для заголовков полужирное начертание задаёт шаблон. Для латинских терминов используют курсив, например \textit{in situ}. Между числом и единицей измерения ставят неразрывный пробел: 10~км. Кавычки-ёлочки набирают так: «пример». Пояснение можно вынести в сноску\footnote{Это пример подстрочной сноски.}.
+
+% Заголовок четвёртого уровня
+\subsubsection{Пример подраздела четвёртого уровня}
+Команда \verb|\subsubsection{...}| задаёт такой заголовок.
+
+% Внутритекстовая ссылка на веб-ресурс
+Адрес \mbox{\url{https://www.overleaf.com/}} набран командой \verb|\url|.
+
+\subsection{Списки}
+
+% Маркированный список
+Пример маркированного списка:
+\begin{itemize}
+  \item первый пункт;
+  \item второй пункт;
+  \item третий пункт.
+\end{itemize}
+
+% Нумерованный список
+Пример нумерованного списка:
+\begin{enumerate}
+  \item сформулировать цель работы;
+  \item определить последовательность задач;
+  \item выбрать методы исследования.
+\end{enumerate}
+
+% Список терминов
+Пример списка терминов:
+\begin{description}
+  \item[Объект исследования] — процесс или явление, которое изучается.
+  \item[Предмет исследования] — конкретная сторона объекта, рассматриваемая в работе.
+\end{description}
+
+\subsection{Формулы и математические выражения}
+
+% Внутритекстовая формула
+Внутритекстовая формула записывается между символами \verb|$...$|, например $E = mc^2$.
+
+% Нумерованная формула и ссылка на неё
+Пример нумерованной формулы:
+\begin{equation}
+  \label{eq:motion}
+  s = v_0 t + \frac{a t^2}{2},
+\end{equation}
+\noindent где $s$ — перемещение, м;
+\par\noindent\hspace*{12.5mm}$v_0$ — начальная скорость, м/с;
+\par\noindent\hspace*{12.5mm}$a$ — ускорение, м/с$^2$;
+\par\noindent\hspace*{12.5mm}$t$ — время, с.
+
+Ссылка на формулу создаётся командой \verb|\eqref{eq:motion}|: см. формулу~\eqref{eq:motion}.
+
+% Многострочные выражения
+Для группы выражений используется окружение \verb|align|:
+\begin{align}
+  a &= \frac{v-v_0}{t}, \qquad t>0,\\
+  v &= v_0 + at,
+\end{align}
+\noindent где $v$ — скорость в момент времени $t$, м/с.
+
+% Система с вариантами
+Пример записи функции по частям:
+\begin{equation}
+  f(x)=
+  \begin{cases}
+    0, & x < 0,\\
+    x^2, & x \geq 0.
+  \end{cases}
+\end{equation}
+\noindent где $x$ — действительный аргумент функции $f$.
+
+\clearpage
+\section{Практическая часть}
+
+Опишите, как реализован выбранный метод. Укажите исходные данные и их происхождение, условия расчёта или эксперимента, версию программной среды и основные параметры. Обоснуйте порядок выполнения действий и опишите, как получить те же результаты.
+
+Представьте результаты в подходящем виде: численные значения в таблице, зависимость на графике, алгоритм или короткий фрагмент кода в листинге. Сравните результат с контрольным расчётом, измерением или базовым методом. Объясните расхождения и укажите, на каких данных выводы применимы.
+
+\subsection{Рисунки}
+
+% Шаблонный рисунок заменен на заглушку до генерации схем на Дне 5.
+В разделе будет представлена архитектура гибридного пайплайна (YOLO26-pose, ROI-каскад, ByteTrack и Qwen3-VL) \cite{jocher2026yolo26,zhang2022bytetrack,bai2025qwen3vl}.
+
+% Обязательные части рисунка:
+% \includegraphics[...]{...} — файл и размер;
+% \caption{...} — подпись;
+% \label{...} — метка для команды \ref{...} в тексте.
+
+\subsection{Таблицы}
+
+% Простая таблица. Данные ниже условные и служат только примером синтаксиса.
+Пример простой таблицы приведён в таблице~\ref{tab:simple}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Пример оформления таблицы (условные данные)}
+  \label{tab:simple}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|}
+    \hline
+    \multicolumn{1}{|c|}{Показатель} & 2024 & 2025 \\
+    \hline
+    Условный показатель А & 120 & 135 \\
+    Условный показатель Б & 80  & 92  \\
+    Условный показатель В & 45  & 51  \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+% X — столбец, занимающий свободную ширину; c — выравнивание по центру.
+% \hline создаёт горизонтальную линию, | в описании столбцов — вертикальную.
+% & разделяет столбцы, \\ завершает строку.
+
+Пример оформления вспомогательной таблицы вынесен в приложение~\ref{app:tables}.
+
+\Needspace{7\baselineskip}
+\subsection{Программный код}
+
+% Листинг программного кода
+Пример оформления программного кода приведён в листинге~\ref{lst:python}.
+
+\begin{lstlisting}[language=Python,caption={Пример функции на Python},label={lst:python}]
+def mean(values):
+    """Return the arithmetic mean of a non-empty sequence."""
+    if not values:
+        raise ValueError("The sequence must not be empty")
+    return sum(values) / len(values)
+
+
+sample = [120, 135, 128]
+print(mean(sample))
+\end{lstlisting}
+
+Для контрольного набора $120$, $135$, $128$ сумма равна $383$, ожидаемое среднее составляет $127{,}67$ после округления. При передаче пустого набора ожидается исключение \texttt{ValueError}. В собственной работе зафиксируйте входные данные, ожидаемый и фактический результаты, а также правило сравнения. Вынесите длинный исходный код в приложение~\ref{app:materials}.
+
+\subsection{Перекрёстные ссылки и литература}
+
+% Перекрестные ссылки
+Перекрёстные ссылки создаются парой команд \verb|\label{метка}| и \verb|\ref{метка}|. Например, таблица~\ref{tab:simple} и формула~\eqref{eq:motion} связаны с соответствующими метками.
+
+% Примеры цитирования из верифицированной базы references.bib
+В исследовании используются профильные научные публикации \cite{ahmad2025sh17,xiong2021pose,cheng2022vision,gil2024zeroshot,akyon2022sahi,tomilov2026ppe,yuriev2025ppe}, патенты \cite{patent_us12243317,patent_us10885758} и стандарты \cite{gost_en397,gost_12_4_281,gost_12_4_253,gost_en388}.
+
+В список использованных источников включите документы, на которые есть ссылки в тексте. Заполните автора или организацию, название, выходные данные, а для сетевых ресурсов укажите точный адрес и дату обращения. При наличии DOI внесите его в поле \texttt{doi}. Перед сдачей проверьте ссылки на таблицы и рисунки и переходы на электронные источники.
+
+\clearpage
+\section{Выводы}
+
+В этом разделе последовательно формулируют результаты решения каждой поставленной задачи. Выводы должны быть конкретными и опираться на выполненное исследование.
+
+Сопоставьте каждый вывод с задачей из первого раздела. Сначала назовите полученный результат, затем приведите его подтверждение: значение показателя, номер таблицы, результат испытания или условие применимости. Например, укажите, что на контрольных данных программа дала среднее $127{,}67$, совпавшее с ручным расчётом после округления. Если проверка ограничена учебной выборкой, отразите это в выводе.
+
+\clearpage
+\phantomsection
+\section*{ЗАКЛЮЧЕНИЕ}
+\addcontentsline{toc}{section}{ЗАКЛЮЧЕНИЕ}
+
+В заключении подводят общий итог работы, оценивают достижение цели, отмечают практическую значимость результатов и возможные направления дальнейшего исследования.
+
+В первом абзаце ответьте, достигнута ли цель и какой результат представлен. Далее опишите, где результат может применяться и какие ограничения определяют границы его использования. Если цель достигнута частично, поясните причину и укажите, какая проверка или доработка нужна. Новые доказательства, результаты измерений и таблицы приводят в основной части до заключения.
+
+% ================================================================
+% СПИСОК ИСТОЧНИКОВ
+% ================================================================
+\clearpage
+\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+\bibliography{references}
+% Чтобы добавить в список все записи из references.bib без цитирования,
+% раскомментируйте следующую строку:
+% \nocite{*}
+
+% ================================================================
+% ПРИЛОЖЕНИЯ
+% ================================================================
+\CourseAppendix{А}{Пример таблицы с объединёнными ячейками}{app:tables}
+
+В таблице~\ref{tab:multirow} показано, как объединить ячейку первого столбца для нескольких показателей. Условные данные служат примером оформления.
+
+% Дополнительный пример таблицы: \multirow объединяет строки,
+% \makecell позволяет разбивать текст внутри ячейки.
+\begin{table}[!htbp]
+  \centering
+  \caption{Пример объединения ячеек (условные данные)}
+  \label{tab:multirow}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|c|}
+    \hline
+    \multicolumn{1}{|c|}{Группа} & \multicolumn{1}{c|}{Показатель} & Значение \\
+    \hline
+    \multirow{2}{*}{Группа А} & Первый показатель & 10 \\
+                              & Второй показатель & 12 \\
+    \hline
+    Группа Б & \makecell[l]{Показатель\\с длинным названием} & 8 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\CourseAppendix{Б}{Дополнительные материалы}{app:materials}
+
+Сюда можно поместить вспомогательные материалы: расчёты, таблицы, анкеты, схемы, фрагменты программного кода или другие документы.
+
+В основной части оставьте материал, необходимый для понимания результата. Приложение используйте для подробностей, которые позволяют его проверить. Для дополнительного расчёта укажите исходные значения, формулы и контрольный результат. Для исходного кода укажите имя файла, команду запуска, версию среды и необходимые входные данные. Приложения располагают в порядке первого упоминания в тексте.
+
+\end{document}

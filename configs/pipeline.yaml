@@ -1,0 +1,70 @@
+# Конфигурация гибридного мультимодального пайплайна контроля СИЗ
+project:
+  name: "ppe-video-analytics"
+  version: "0.1.0"
+  target_classes:
+    0: "helmet"
+    1: "vest"
+    2: "gloves"
+    3: "goggles"
+
+models:
+  pose_model: "yolo26s-pose.pt"
+  ppe_full_model: "weights/yolo26s_ppe_full.pt"
+  ppe_cascade_model: "weights/yolo26s_ppe_cascade.pt"
+  baseline_compare_model: "yolo11s.pt"
+  pose_conf: 0.35
+  ppe_conf: 0.30
+  ppe_iou: 0.45
+  imgsz_full: 640
+  imgsz_roi: 320
+
+roi_cascade:
+  keypoint_conf_threshold: 0.35
+  min_crop_size: 96
+  head_pad_ratio: 0.45
+  torso_pad_ratio: 0.20
+  hand_extrapolation_alpha: 0.35
+  hand_crop_scale: 0.55
+
+sahi:
+  slice_height: 512
+  slice_width: 512
+  overlap_height_ratio: 0.20
+  overlap_width_ratio: 0.20
+
+association:
+  helmet_head_ioa_min: 0.25
+  helmet_eye_margin_ratio: 0.25
+  helmet_hand_reject_ratio: 0.90
+  goggles_eye_ioa_min: 0.15
+  vest_torso_ioa_min: 0.30
+  gloves_hand_ioa_min: 0.15
+
+tracking_fsm:
+  tracker: "bytetrack.yaml"
+  required_ppe:
+    - "helmet"
+    - "vest"
+    - "gloves"
+    - "goggles"
+  confirm_seconds: 2.0
+  clear_seconds: 1.5
+  occlusion_grace_seconds: 1.5
+  # Опасная зона в нормированных координатах [0..1] (переопределяется на видео)
+  danger_zone_normalized:
+    - [0.05, 0.20]
+    - [0.95, 0.20]
+    - [0.95, 0.98]
+    - [0.05, 0.98]
+
+vlm:
+  enabled: true
+  model_id: "Qwen/Qwen3-VL-4B-Instruct"
+  fallback_model_id: "Qwen/Qwen3-VL-8B-Instruct"
+  quantization: "fp16"  # "fp16" для 4B на T4, "4bit" для 8B на T4
+  max_image_side: 768
+  max_new_tokens: 512
+  temperature: 0.1
+  trigger_on_uncertain_conf_below: 0.55
+  cooldown_seconds_per_track: 15.0

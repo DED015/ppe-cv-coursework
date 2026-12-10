@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppe-video-analytics"
+version = "0.1.0"
+description = "Hybrid multimodal computer vision pipeline for construction PPE monitoring (YOLO26 + Pose-guided ROI + ByteTrack + Qwen3-VL)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.9.0",
+    "Pillow>=10.0.0",
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1",
+    "requests>=2.31.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+cloud = [
+    "ultralytics>=8.4.0",
+    "sahi>=0.11.18",
+    "supervision>=0.25.0",
+    "transformers>=4.51.0",
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.44.0",
+    "qwen-vl-utils>=0.0.8",
+    "gradio>=5.0.0",
+    "scipy>=1.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

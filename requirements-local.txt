@@ -1,0 +1,9 @@
+# Локальные зависимости для разработки, юнит-тестов, валидации библиографии и схем
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+pydantic>=2.7.0
+PyYAML>=6.0.1
+requests>=2.31.0
+matplotlib>=3.8.0
+pytest>=8.0.0

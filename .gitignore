@@ -1,0 +1,54 @@
+# Исходные локальные материалы и справочные скриншоты (не для Git)
+Описание темы.jpg
+Дополнение к описанию темы.png
+ТЗ курсовой.png
+VISH_RUT_MIIT_Overleaf.zip
+VISH_RUT_MIIT_Overleaf/
+overleaf_upload.zip
+
+# Python и виртуальные окружения
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Крупные датасеты, веса моделей и артефакты прогонов
+data/raw/
+data/processed/
+data/videos/*.mp4
+data/videos/*.avi
+data/videos/*.mov
+weights/
+runs/
+outputs/
+*.pt
+*.onnx
+*.engine
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# LaTeX временные файлы сборки
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# ОС и IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.code-workspace
