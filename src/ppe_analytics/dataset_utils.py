@@ -252,6 +252,31 @@ def crop_image_and_boxes(
     return crop_img, out_boxes
 
 
+def save_resized_image(
+    src_path: Path,
+    dst_path: Path,
+    max_side: Optional[int] = 1280,
+    jpeg_quality: int = 92,
+) -> bool:
+    """Копирует изображение или один раз сжимает по длинной стороне для ускорения обучения."""
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+    if max_side is None or max_side <= 0:
+        shutil.copy2(src_path, dst_path)
+        return True
+    img = cv2.imread(str(src_path))
+    if img is None:
+        return False
+    h, w = img.shape[:2]
+    longest = max(h, w)
+    if longest > max_side:
+        scale = max_side / float(longest)
+        new_w = max(1, int(round(w * scale)))
+        new_h = max(1, int(round(h * scale)))
+        img = cv2.resize(img, (new_w, new_h), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(dst_path.with_suffix(".jpg")), img, [int(cv2.IMWRITE_JPEG_QUALITY), jpeg_quality])
+    return True
+
+
 def generate_roi_crops_for_sample(
     image_path: Path,
     raw_boxes: Sequence[YoloBox],
@@ -261,6 +286,7 @@ def generate_roi_crops_for_sample(
     prefix: str,
     pad_ratio: float = 0.45,
     min_side: int = 128,
+    max_crop_side: Optional[int] = 640,
 ) -> int:
     """Генерирует анатомические ROI-кропы (голова/руки/человек) для train-сплита."""
     if dataset_kind == "sh17":
@@ -300,11 +326,20 @@ def generate_roi_crops_for_sample(
         if crop_img is None or not crop_boxes:
             continue
 
+        if max_crop_side is not None and max(crop_img.shape[:2]) > max_crop_side:
+            ch, cw = crop_img.shape[:2]
+            scale = max_crop_side / float(max(ch, cw))
+            crop_img = cv2.resize(
+                crop_img,
+                (max(1, int(round(cw * scale))), max(1, int(round(ch * scale)))),
+                interpolation=cv2.INTER_AREA,
+            )
+
         stem = f"{prefix}_{image_path.stem}_roi{idx}"
         out_img_path = out_images_dir / f"{stem}.jpg"
         out_lbl_path = out_labels_dir / f"{stem}.txt"
         out_images_dir.mkdir(parents=True, exist_ok=True)
-        cv2.imwrite(str(out_img_path), crop_img, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
+        cv2.imwrite(str(out_img_path), crop_img, [int(cv2.IMWRITE_JPEG_QUALITY), 92])
         write_yolo_label_file(out_lbl_path, crop_boxes)
         saved += 1
 
@@ -395,8 +430,9 @@ def merge_split_into_unified(
     dataset_kind: str,
     prefix: str,
     keep_empty: bool = False,
+    max_side: Optional[int] = 1280,
 ) -> int:
-    """Копирует изображения и ремаппит разметку указанного сплита в единый каталог."""
+    """Копирует (с опциональным pre-resize) изображения и ремаппит разметку в единый каталог."""
     if dataset_kind == "sh17":
         cmap = SH17_TO_UNIFIED
     elif dataset_kind == "construction_ppe":
@@ -419,7 +455,11 @@ def merge_split_into_unified(
             continue
 
         out_stem = f"{prefix}_{img_path.stem}"
-        shutil.copy2(img_path, dst_images_dir / f"{out_stem}{img_path.suffix.lower()}")
+        dst_img = dst_images_dir / (
+            f"{out_stem}.jpg" if (max_side is not None and max_side > 0) else f"{out_stem}{img_path.suffix.lower()}"
+        )
+        if not save_resized_image(img_path, dst_img, max_side=max_side):
+            continue
         write_yolo_label_file(dst_labels_dir / f"{out_stem}.txt", unified_boxes)
         copied += 1
 
