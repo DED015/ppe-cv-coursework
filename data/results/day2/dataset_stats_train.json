@@ -1,0 +1,32 @@
+{
+  "total_images": 2986,
+  "images_with_labels": 2986,
+  "class_counts": {
+    "helmet": 2044,
+    "vest": 1941,
+    "gloves": 3752,
+    "goggles": 2142
+  },
+  "size_buckets_at_640": {
+    "helmet": {
+      "small": 1035,
+      "medium": 786,
+      "large": 223
+    },
+    "vest": {
+      "small": 701,
+      "medium": 496,
+      "large": 744
+    },
+    "gloves": {
+      "small": 1418,
+      "medium": 1844,
+      "large": 490
+    },
+    "goggles": {
+      "small": 553,
+      "medium": 1446,
+      "large": 143
+    }
+  }
+}
