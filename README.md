@@ -44,8 +44,8 @@ py -3.12 -m venv .venv
 
 ### В облаке (Google Colab / Kaggle GPU T4 16 ГБ)
 1. [01_data_and_training.ipynb](https://colab.research.google.com/github/DED015/ppe-cv-coursework/blob/main/notebooks/01_data_and_training.ipynb) (открыть в Colab) - подготовка объединенного датасета `SH17` + `Construction-PPE`, генерация ROI-кропов и обучение `YOLO26s`.
-2. `notebooks/02_ablation_and_benchmarks.ipynb` - абляционное исследование 4 конфигураций (`Baseline` / `SAHI` / `Pose-ROI Cascade` / `Full Hybrid + Qwen3-VL`).
-3. `notebooks/03_video_pipeline_and_gradio_demo.ipynb` - запуск видеоаналитики и интерактивного веб-демо на `Gradio`.
+2. [02_ablation_and_benchmarks.ipynb](https://colab.research.google.com/github/DED015/ppe-cv-coursework/blob/main/notebooks/02_ablation_and_benchmarks.ipynb) (открыть в Colab) - абляционное исследование 4 конфигураций (`Baseline` / `SAHI` / `Pose-ROI Cascade` / `Full Hybrid + Qwen3-VL`).
+3. [03_video_pipeline_and_gradio_demo.ipynb](https://colab.research.google.com/github/DED015/ppe-cv-coursework/blob/main/notebooks/03_video_pipeline_and_gradio_demo.ipynb) (открыть в Colab) - запуск видеоаналитики и интерактивного веб-демо на `Gradio`.
 
 ## Пояснительная записка (LaTeX / Overleaf)
 
