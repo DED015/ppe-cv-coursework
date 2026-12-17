@@ -65,7 +65,7 @@ def extract_dois_from_bib(bib_path: Path) -> List[str]:
     """Извлекает все значения поля doi из BibTeX-файла."""
     text = bib_path.read_text(encoding="utf-8")
     pattern = re.compile(r"\bdoi\s*=\s*[\{\"]([^\}\"]+)[\}\"]", re.IGNORECASE)
-    return [m.group(1).strip() for m in pattern.finditer(text)]
+    return [m.group(1).strip().replace(r"\_", "_") for m in pattern.finditer(text)]
 
 
 def main() -> int:

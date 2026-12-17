@@ -101,6 +101,22 @@ def draw_frame_annotations(
     return vis
 
 
+def _load_cyrillic_font(size: int = 14) -> ImageFont.ImageFont:
+    """Подбирает TrueType-шрифт с поддержкой кириллицы (DejaVu / Liberation / Arial)."""
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "DejaVuSans.ttf",
+    ]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size=size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
 def save_incident_card_image(
     collage_img: Image.Image,
     report: VLMIncidentReport,
@@ -111,24 +127,22 @@ def save_incident_card_image(
     """Сохраняет Set-of-Mark коллаж с подписью отчета VLM в PNG для отчета и Gradio."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     w, h = collage_img.size
-    footer_h = 90
+    footer_h = 100
     canvas = Image.new("RGB", (w, h + footer_h), (248, 249, 251))
     canvas.paste(collage_img, (0, 0))
     draw = ImageDraw.Draw(canvas)
 
-    status_str = "VIOLATION CONFIRMED" if report.confirmed_violation else "FALSE POSITIVE FILTERED"
+    status_str = "НАРУШЕНИЕ ПОДТВЕРЖДЕНО" if report.confirmed_violation else "ОТКЛОНЕНО КАК ЛОЖНОЕ"
     header = f"Track ID#{track_id} | t={timestamp_sec:.1f}s | {status_str} | {report.model_name}"
     text = report.incident_report_ru
-    wrapped = [text[i : i + 95] for i in range(0, min(len(text), 285), 95)]
+    wrapped = [text[i : i + 88] for i in range(0, min(len(text), 264), 88)]
 
-    try:
-        font = ImageFont.load_default()
-    except Exception:
-        font = None
+    font_hdr = _load_cyrillic_font(14)
+    font_body = _load_cyrillic_font(13)
 
-    draw.text((10, h + 8), header, fill=(180, 20, 20) if report.confirmed_violation else (20, 120, 40), font=font)
+    draw.text((10, h + 8), header, fill=(180, 20, 20) if report.confirmed_violation else (20, 120, 40), font=font_hdr)
     for idx, line in enumerate(wrapped):
-        draw.text((10, h + 28 + idx * 18), line, fill=(30, 30, 30), font=font)
+        draw.text((10, h + 32 + idx * 20), line, fill=(30, 30, 30), font=font_body)
 
     canvas.save(output_path)
     return output_path

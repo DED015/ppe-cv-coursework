@@ -1,0 +1,1295 @@
+{
+  "mode": "hybrid",
+  "video": "benchmark_construction_occlusion.mp4",
+  "frames_processed": 180,
+  "video_duration_sec": 18.0,
+  "cv_fps": 16.72,
+  "total_alerts": 10,
+  "vlm_confirmed_alerts": 3,
+  "vlm_rejected_fp": 7,
+  "flicker_count": 33,
+  "alerts_per_min": 10.0,
+  "incident_cards": [
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_6d45e891.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_b8383fae.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_e41ca8be.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_339e1869.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_9ae0bb0b.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_a71366ce.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_dd2c1684.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_1a1bdfb8.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_56808f8d.png",
+    "/content/drive/MyDrive/ppe_coursework_2026/artifacts_day4/cards_hybrid/card_ev_0b825247.png"
+  ],
+  "events": [
+    {
+      "event_id": "ev_6d45e891",
+      "track_id": 1,
+      "frame_idx": 22,
+      "timestamp_sec": 2.2,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "helmet",
+        "vest",
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 346.3334045410156,
+        "y1": 149.1374053955078,
+        "x2": 524.4845581054688,
+        "y2": 500.63568115234375
+      },
+      "bindings": [
+        {
+          "track_id": 1,
+          "ppe_type": "helmet",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 394.1451538260132,
+            "y1": 135.08846451202064,
+            "x2": 453.7795165841431,
+            "y2": 205.90427028729985
+          },
+          "reason": "helmet_missing",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 1,
+          "ppe_type": "vest",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 381.2080078125,
+            "y1": 207.94216918945312,
+            "x2": 472.563720703125,
+            "y2": 321.364013671875
+          },
+          "reason": "vest_missing",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 1,
+          "ppe_type": "gloves",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 475.95332641601567,
+            "y1": 275.41427459716795,
+            "x2": 543.1533264160156,
+            "y2": 342.614274597168
+          },
+          "reason": "gloves_missing_on_left_hand_and_right_hand",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 1,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 398.3597343597244,
+            "y1": 172.3599412358518,
+            "x2": 450.5398017730881,
+            "y2": 202.17712261491675
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#1 в поле зрения не нарушает требования по ношению СИЗ. На нем надета каска, жилет, перчатки и очки. Визуальный анализ подтверждает, что все элементы СИЗ надеты и не отсутствуют.",
+        "latency_sec": 16.886,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_b8383fae",
+      "track_id": 3,
+      "frame_idx": 75,
+      "timestamp_sec": 7.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "gloves",
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 657.8741455078125,
+        "y1": 173.0782012939453,
+        "x2": 748.2332763671875,
+        "y2": 412.8584289550781
+      },
+      "bindings": [
+        {
+          "track_id": 3,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 673.0750122070312,
+              "y1": 174.3911590576172,
+              "x2": 697.1171264648438,
+              "y2": 208.4062957763672
+            },
+            "conf": 0.8331181406974792,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 648.8831055501303,
+            "y1": 150.3296113433838,
+            "x2": 717.9398111165365,
+            "y2": 232.3344492034912
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8331181406974792
+        },
+        {
+          "track_id": 3,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 674.2014770507812,
+              "y1": 220.13003540039062,
+              "x2": 715.7647705078125,
+              "y2": 323.8706359863281
+            },
+            "conf": 0.8731750249862671,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 684.3894653320312,
+            "y1": 233.78965759277344,
+            "x2": 702.4081420898438,
+            "y2": 316.6139831542969
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8731750249862671
+        },
+        {
+          "track_id": 3,
+          "ppe_type": "gloves",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 668.3577850341796,
+            "y1": 253.25778961181643,
+            "x2": 735.5577850341797,
+            "y2": 320.45778961181645
+          },
+          "reason": "gloves_missing_on_left_hand",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 3,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 650.0348226623535,
+            "y1": 193.4900523223877,
+            "x2": 710.459440032959,
+            "y2": 228.01840510559083
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": true,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "held_in_hand",
+          "goggles": "missing"
+        },
+        "grounding_refs": [
+          {
+            "ppe_type": "helmet",
+            "status": "worn",
+            "bbox_xyxy": [
+              673,
+              174,
+              697,
+              208
+            ],
+            "note": "Покрыт головой, виден на изображении."
+          },
+          {
+            "ppe_type": "vest",
+            "status": "worn",
+            "bbox_xyxy": [
+              674,
+              220,
+              716,
+              324
+            ],
+            "note": "Надет на грудь, хорошо виден."
+          },
+          {
+            "ppe_type": "gloves",
+            "status": "held_in_hand",
+            "bbox_xyxy": [
+              668,
+              253,
+              736,
+              320
+            ],
+            "note": "Рука в кармане или держит объект, не на руке."
+          },
+          {
+            "ppe_type": "goggles",
+            "status": "missing",
+            "bbox_xyxy": [
+              650,
+              193,
+              710,
+              228
+            ],
+            "note": "Нет на лице, не видно на лице."
+          }
+        ],
+        "incident_report_ru": "Рабочий ID#3 не носит очки, а также держит перчатки в руке. Визуально подтверждено отсутствие очков на лице и отсутствие перчаток на руках. Головной убор и жилет надеты правильно.",
+        "latency_sec": 25.885,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_e41ca8be",
+      "track_id": 2,
+      "frame_idx": 83,
+      "timestamp_sec": 8.3,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 262.249755859375,
+        "y1": 153.6797637939453,
+        "x2": 400.12506103515625,
+        "y2": 439.90582275390625
+      },
+      "bindings": [
+        {
+          "track_id": 2,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 308.5265407562256,
+              "y1": 154.63162231445312,
+              "x2": 353.103572845459,
+              "y2": 187.7562141418457
+            },
+            "conf": 0.8789481520652771,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 314.4367623615605,
+            "y1": 148.93867709105987,
+            "x2": 361.3500265788692,
+            "y2": 204.64817834911392
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8789481520652771
+        },
+        {
+          "track_id": 2,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 289.0377197265625,
+              "y1": 195.32550048828125,
+              "x2": 377.88726806640625,
+              "y2": 293.84100341796875
+            },
+            "conf": 0.8940784335136414,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 294.1820373535156,
+            "y1": 210.30162048339844,
+            "x2": 363.9828796386719,
+            "y2": 295.23602294921875
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8940784335136414
+        },
+        {
+          "track_id": 2,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 384.0,
+              "y1": 290.21348571777344,
+              "x2": 399.29117584228516,
+              "y2": 316.4542007446289
+            },
+            "conf": 0.8411439061164856,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 357.1258666992187,
+            "y1": 267.6165229797364,
+            "x2": 424.32586669921875,
+            "y2": 334.8165229797363
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.8393610715866089
+        },
+        {
+          "track_id": 2,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 323.72403292380767,
+            "y1": 178.2594672268778,
+            "x2": 364.7731391139527,
+            "y2": 201.71609933553214
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#2 в зоне опасности не нарушает требования по ношению СИЗ. Шлем, жилет, перчатки и очки надежно надеты и видны на теле. Нет признаков отсутствия или неправильного ношения защитного снаряжения.",
+        "latency_sec": 9.862,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_339e1869",
+      "track_id": 5,
+      "frame_idx": 135,
+      "timestamp_sec": 13.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 668.9085083007812,
+        "y1": 227.1515350341797,
+        "x2": 805.4445190429688,
+        "y2": 482.862548828125
+      },
+      "bindings": [
+        {
+          "track_id": 5,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 672.501953125,
+              "y1": 226.64492797851562,
+              "x2": 711.5880737304688,
+              "y2": 264.13037109375
+            },
+            "conf": 0.8050521612167358,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 671.7621952820646,
+            "y1": 241.14950104727308,
+            "x2": 701.5076614887687,
+            "y2": 276.47224216773424
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8050521612167358
+        },
+        {
+          "track_id": 5,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 688.641845703125,
+              "y1": 247.38235473632812,
+              "x2": 800.68408203125,
+              "y2": 363.48980712890625
+            },
+            "conf": 0.9133939146995544,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 706.1340942382812,
+            "y1": 261.2123107910156,
+            "x2": 778.3433837890625,
+            "y2": 350.6007995605469
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.9133939146995544
+        },
+        {
+          "track_id": 5,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 688.296875,
+              "y1": 360.89373779296875,
+              "x2": 709.2459716796875,
+              "y2": 387.62200927734375
+            },
+            "conf": 0.7306484580039978,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 661.4689666748046,
+            "y1": 346.37646789550786,
+            "x2": 728.6689666748047,
+            "y2": 413.5764678955078
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.7306484580039978
+        },
+        {
+          "track_id": 5,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 671.3305052630826,
+            "y1": 259.7404174264632,
+            "x2": 697.3577881939486,
+            "y2": 274.61315052981524
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#5 в зоне [669,227,805,483] надел защитный шлем, жилет и перчатки, а также очки, что соответствует требованиям безопасности. Все элементы СИЗ видны и правильно установлены на теле работника.",
+        "latency_sec": 9.759,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_9ae0bb0b",
+      "track_id": 6,
+      "frame_idx": 135,
+      "timestamp_sec": 13.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 809.3472900390625,
+        "y1": 209.03811645507812,
+        "x2": 895.7468872070312,
+        "y2": 405.1133117675781
+      },
+      "bindings": [
+        {
+          "track_id": 6,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 816.4432983398438,
+              "y1": 208.63980102539062,
+              "x2": 854.5702514648438,
+              "y2": 238.58303833007812
+            },
+            "conf": 0.8674246668815613,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 822.7090305094741,
+            "y1": 216.42463458410288,
+            "x2": 848.3136338785466,
+            "y2": 246.8301010848765
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8674246668815613
+        },
+        {
+          "track_id": 6,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 829.0,
+              "y1": 273.06339855492115,
+              "x2": 896.093147277832,
+              "y2": 325.1164131164551
+            },
+            "conf": 0.8832935690879822,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 833.6824951171875,
+            "y1": 250.9221954345703,
+            "x2": 871.76025390625,
+            "y2": 315.87261962890625
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8832935690879822
+        },
+        {
+          "track_id": 6,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 863.3393707275391,
+              "y1": 310.0546188354492,
+              "x2": 886.5473022460938,
+              "y2": 334.9414291381836
+            },
+            "conf": 0.8401031494140625,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 845.3334869384765,
+            "y1": 289.8365844726562,
+            "x2": 912.5334869384766,
+            "y2": 357.0365844726563
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.6869999170303345
+        },
+        {
+          "track_id": 6,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 820.4722413971245,
+            "y1": 232.4275116897732,
+            "x2": 842.876269345063,
+            "y2": 245.22981337430946
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#6 в зоне [809,209,896,405] надел защитный шлем, жилет и перчатки, а также очки, что соответствует требованиям безопасности. Все элементы СИЗ видны и правильно установлены на теле работника.",
+        "latency_sec": 9.022,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_a71366ce",
+      "track_id": 7,
+      "frame_idx": 143,
+      "timestamp_sec": 14.3,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 540.1504516601562,
+        "y1": 223.1391143798828,
+        "x2": 610.9581298828125,
+        "y2": 367.046630859375
+      },
+      "bindings": [
+        {
+          "track_id": 7,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 540.0509786605835,
+              "y1": 226.0,
+              "x2": 568.929370880127,
+              "y2": 250.0639877319336
+            },
+            "conf": 0.9188249111175537,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 545.777823368634,
+            "y1": 228.54198201981575,
+            "x2": 568.3086634477722,
+            "y2": 255.29735461379227
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.9188249111175537
+        },
+        {
+          "track_id": 7,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 547.524341583252,
+              "y1": 239.17389011383057,
+              "x2": 612.0550537109375,
+              "y2": 304.5793151855469
+            },
+            "conf": 0.8785558938980103,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 553.22314453125,
+            "y1": 252.53196716308594,
+            "x2": 594.3902587890625,
+            "y2": 295.6485595703125
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8785558938980103
+        },
+        {
+          "track_id": 7,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 582.220458984375,
+              "y1": 299.8141174316406,
+              "x2": 597.5968017578125,
+              "y2": 319.0590515136719
+            },
+            "conf": 0.7327605485916138,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 555.5714416503906,
+            "y1": 278.7184600830078,
+            "x2": 622.7714416503907,
+            "y2": 345.91846008300786
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.7327605485916138
+        },
+        {
+          "track_id": 7,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 544.5637983182417,
+            "y1": 242.62375706927708,
+            "x2": 564.2782833874876,
+            "y2": 253.88917710884613
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#7 в зоне [540,223,611,367] надел защитный шлем, жилет и перчатки, а также очки, что соответствует требованиям безопасности. Нет нарушений в ношении СИЗ.",
+        "latency_sec": 9.634,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_dd2c1684",
+      "track_id": 8,
+      "frame_idx": 143,
+      "timestamp_sec": 14.3,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "gloves",
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 306.718017578125,
+        "y1": 199.1610870361328,
+        "x2": 358.5142822265625,
+        "y2": 301.66705322265625
+      },
+      "bindings": [
+        {
+          "track_id": 8,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 325.19317626953125,
+              "y1": 199.35269165039062,
+              "x2": 342.62762451171875,
+              "y2": 214.28109741210938
+            },
+            "conf": 0.8141781687736511,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 326.12528944960985,
+            "y1": 200.95444059974042,
+            "x2": 342.7459874058589,
+            "y2": 220.69151942278614
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8141781687736511
+        },
+        {
+          "track_id": 8,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 316.6706142425537,
+              "y1": 216.96953964233398,
+              "x2": 349.05967712402344,
+              "y2": 259.29620361328125
+            },
+            "conf": 0.8009852766990662,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 320.21710205078125,
+            "y1": 221.69171142578125,
+            "x2": 344.943359375,
+            "y2": 252.4837188720703
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8009852766990662
+        },
+        {
+          "track_id": 8,
+          "ppe_type": "gloves",
+          "status": "missing",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 307.7670478820801,
+              "y1": 249.61409759521484,
+              "x2": 320.6385841369629,
+              "y2": 258.98692321777344
+            },
+            "conf": 0.30849331617355347,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 321.2463851928711,
+            "y1": 221.83476867675782,
+            "x2": 388.44638519287105,
+            "y2": 289.03476867675784
+          },
+          "reason": "gloves_missing_on_left_hand",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 8,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 329.0005597157556,
+            "y1": 211.34237682239606,
+            "x2": 343.5436704274735,
+            "y2": 219.65272580052056
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#8 в зоне опасности не нарушает требования по ношению СИЗ. Шлем, жилет, перчатки и очки надеты и видны на теле работника. Визуальная проверка подтверждает наличие всех элементов защиты.",
+        "latency_sec": 9.46,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_1a1bdfb8",
+      "track_id": 9,
+      "frame_idx": 165,
+      "timestamp_sec": 16.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 207.6279754638672,
+        "y1": 323.52801513671875,
+        "x2": 286.505615234375,
+        "y2": 402.375
+      },
+      "bindings": [
+        {
+          "track_id": 9,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 210.27415466308594,
+              "y1": 323.46417236328125,
+              "x2": 237.5771942138672,
+              "y2": 343.98333740234375
+            },
+            "conf": 0.8834741115570068,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 206.52261555989583,
+            "y1": 310.3804565429688,
+            "x2": 244.92261555989586,
+            "y2": 355.98045654296874
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.8834741115570068
+        },
+        {
+          "track_id": 9,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 235.175630569458,
+              "y1": 337.9362735748291,
+              "x2": 287.36266326904297,
+              "y2": 373.78792572021484
+            },
+            "conf": 0.8615433573722839,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 241.40145874023438,
+            "y1": 340.9056396484375,
+            "x2": 277.5024719238281,
+            "y2": 369.3267517089844
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.8615433573722839
+        },
+        {
+          "track_id": 9,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 208.89212036132812,
+              "y1": 371.5641059875488,
+              "x2": 220.2099838256836,
+              "y2": 384.54322052001953
+            },
+            "conf": 0.5973225831985474,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 183.4594924926758,
+            "y1": 350.040869140625,
+            "x2": 250.65949249267578,
+            "y2": 417.240869140625
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.5973225831985474
+        },
+        {
+          "track_id": 9,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 206.6465637207031,
+            "y1": 334.3804565429688,
+            "x2": 240.24656372070314,
+            "y2": 353.58045654296876
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": true,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "missing"
+        },
+        "grounding_refs": [
+          {
+            "ppe_type": "helmet",
+            "status": "worn",
+            "bbox_xyxy": [
+              210,
+              323,
+              238,
+              344
+            ],
+            "note": "Покрыт головой, виден на изображении."
+          },
+          {
+            "ppe_type": "vest",
+            "status": "worn",
+            "bbox_xyxy": [
+              235,
+              338,
+              287,
+              374
+            ],
+            "note": "Надет на торс, виден на изображении."
+          },
+          {
+            "ppe_type": "gloves",
+            "status": "worn",
+            "bbox_xyxy": [
+              209,
+              372,
+              220,
+              385
+            ],
+            "note": "Надеты на видимые руки, видны на изображении."
+          },
+          {
+            "ppe_type": "goggles",
+            "status": "missing",
+            "bbox_xyxy": [
+              207,
+              334,
+              240,
+              354
+            ],
+            "note": "Нет на лице, отсутствует визуальное подтверждение."
+          }
+        ],
+        "incident_report_ru": "Рабочий ID#9 не носит защитные очки. Визуально подтверждено отсутствие очков на лице. Остальные средства индивидуальной защиты (шлем, жилет, перчатки) надеты корректно.",
+        "latency_sec": 25.845,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_56808f8d",
+      "track_id": 10,
+      "frame_idx": 165,
+      "timestamp_sec": 16.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 840.323486328125,
+        "y1": 158.31809997558594,
+        "x2": 889.6426391601562,
+        "y2": 243.98631286621094
+      },
+      "bindings": [
+        {
+          "track_id": 10,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 845.612548828125,
+              "y1": 158.45468139648438,
+              "x2": 860.3291015625,
+              "y2": 172.12396240234375
+            },
+            "conf": 0.6328083872795105,
+            "source": "full"
+          },
+          "zone_bbox": {
+            "x1": 846.9015073889715,
+            "y1": 161.53981025941664,
+            "x2": 857.4143291995703,
+            "y2": 174.02378615950272
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.6328083872795105
+        },
+        {
+          "track_id": 10,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 854.7292098999023,
+              "y1": 166.1628303527832,
+              "x2": 889.0764999389648,
+              "y2": 203.69369506835938
+            },
+            "conf": 0.7883756160736084,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 856.7479248046875,
+            "y1": 170.80740356445312,
+            "x2": 882.6265869140625,
+            "y2": 196.11410522460938
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.7883756160736084
+        },
+        {
+          "track_id": 10,
+          "ppe_type": "gloves",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "gloves",
+            "bbox": {
+              "x1": 840.7216033935547,
+              "y1": 198.10302734375,
+              "x2": 848.2097587585449,
+              "y2": 207.48206329345703
+            },
+            "conf": 0.6067014336585999,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 811.5925415039062,
+            "y1": 167.8514404296875,
+            "x2": 878.7925415039062,
+            "y2": 235.0514404296875
+          },
+          "reason": "gloves_on_visible_hands",
+          "confidence": 0.6067014336585999
+        },
+        {
+          "track_id": 10,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 846.524419754738,
+            "y1": 168.11032389104088,
+            "x2": 855.723138839012,
+            "y2": 173.3667347963403
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": false,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "worn",
+          "goggles": "worn"
+        },
+        "grounding_refs": [],
+        "incident_report_ru": "Рабочий ID#10 в зоне [840,158,890,244] надел защитный шлем, жилет, перчатки и очки. Все средства индивидуальной защиты присутствуют и надеты на тело, без нарушений. Визуальная проверка подтверждает их наличие и правильное положение.",
+        "latency_sec": 10.398,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    },
+    {
+      "event_id": "ev_0b825247",
+      "track_id": 11,
+      "frame_idx": 165,
+      "timestamp_sec": 16.5,
+      "in_danger_zone": true,
+      "missing_ppe": [
+        "goggles"
+      ],
+      "duration_sec": 1.5,
+      "worker_bbox": {
+        "x1": 169.20335388183594,
+        "y1": 185.95521545410156,
+        "x2": 221.5216064453125,
+        "y2": 246.26971435546875
+      },
+      "bindings": [
+        {
+          "track_id": 11,
+          "ppe_type": "helmet",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "helmet",
+            "bbox": {
+              "x1": 162.5919361114502,
+              "y1": 191.73697566986084,
+              "x2": 176.47496795654297,
+              "y2": 205.65472221374512
+            },
+            "conf": 0.75403892993927,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 159.0842254638672,
+            "y1": 171.64444885253906,
+            "x2": 197.48422546386718,
+            "y2": 217.24444885253905
+          },
+          "reason": "helmet_on_head",
+          "confidence": 0.75403892993927
+        },
+        {
+          "track_id": 11,
+          "ppe_type": "vest",
+          "status": "worn",
+          "matched_detection": {
+            "cls_name": "vest",
+            "bbox": {
+              "x1": 178.479736328125,
+              "y1": 186.61361694335938,
+              "x2": 218.63539123535156,
+              "y2": 210.54193305969238
+            },
+            "conf": 0.7874541282653809,
+            "source": "roi_cascade"
+          },
+          "zone_bbox": {
+            "x1": 185.1689453125,
+            "y1": 193.92904663085938,
+            "x2": 215.25131225585938,
+            "y2": 198.17974853515625
+          },
+          "reason": "vest_on_torso",
+          "confidence": 0.7874541282653809
+        },
+        {
+          "track_id": 11,
+          "ppe_type": "gloves",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 152.97631149291993,
+            "y1": 196.816162109375,
+            "x2": 220.17631149291992,
+            "y2": 264.016162109375
+          },
+          "reason": "gloves_missing_on_left_hand_and_right_hand",
+          "confidence": 0.0
+        },
+        {
+          "track_id": 11,
+          "ppe_type": "goggles",
+          "status": "missing",
+          "matched_detection": null,
+          "zone_bbox": {
+            "x1": 160.82088775634764,
+            "y1": 195.64444885253906,
+            "x2": 194.42088775634767,
+            "y2": 214.84444885253907
+          },
+          "reason": "goggles_missing",
+          "confidence": 0.0
+        }
+      ],
+      "vlm_report": {
+        "confirmed_violation": true,
+        "ppe_assessment": {
+          "helmet": "worn",
+          "vest": "worn",
+          "gloves": "missing",
+          "goggles": "missing"
+        },
+        "grounding_refs": [
+          {
+            "ppe_type": "helmet",
+            "status": "worn",
+            "bbox_xyxy": [
+              163,
+              192,
+              176,
+              206
+            ],
+            "note": "Покрыт головой, виден на изображении."
+          },
+          {
+            "ppe_type": "vest",
+            "status": "worn",
+            "bbox_xyxy": [
+              178,
+              187,
+              219,
+              211
+            ],
+            "note": "Надет на грудь, виден на изображении."
+          },
+          {
+            "ppe_type": "gloves",
+            "status": "missing",
+            "bbox_xyxy": [
+              153,
+              197,
+              220,
+              264
+            ],
+            "note": "На руках нет перчаток, видно, что руки свободны."
+          },
+          {
+            "ppe_type": "goggles",
+            "status": "missing",
+            "bbox_xyxy": [
+              161,
+              196,
+              194,
+              215
+            ],
+            "note": "На лице нет защитных очков, видно, что лицо открыто."
+          }
+        ],
+        "incident_report_ru": "Рабочий ID#11 не носит перчатки и защитные очки. На изображении видно, что руки и лицо без защитного снаряжения. Нарушение требует немедленного исправления для обеспечения безопасности.",
+        "latency_sec": 26.137,
+        "model_name": "Qwen/Qwen3-VL-4B-Instruct"
+      }
+    }
+  ]
+}
