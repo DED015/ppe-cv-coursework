@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -40,7 +41,7 @@ class DemoRuntime:
         self,
         required_ppe: Sequence[str],
         confirm_seconds: float,
-        use_real_vlm: bool,
+        enable_cards: bool,
     ) -> PipelineConfig:
         cfg = load_config(self.config_path) if self.config_path.exists() else PipelineConfig()
         full_pt = self.weights_dir / "yolo26s_ppe_full.pt"
@@ -51,7 +52,9 @@ class DemoRuntime:
             cfg.models.ppe_cascade_model = str(cascade_pt)
         cfg.tracking_fsm.required_ppe = list(required_ppe) if required_ppe else ["helmet", "vest"]
         cfg.tracking_fsm.confirm_seconds = float(confirm_seconds)
-        cfg.vlm.enabled = use_real_vlm
+        # В гибридном режиме оставляем стадию карточек включенной: при снятой галочке
+        # сработает быстрый MockVLMVerifier и все равно построит коллажи Set-of-Mark.
+        cfg.vlm.enabled = enable_cards
         return cfg
 
     def get_vlm(self, cfg: PipelineConfig, use_real_vlm: bool) -> object:
@@ -71,12 +74,12 @@ class DemoRuntime:
         confirm_seconds: float,
         use_real_vlm: bool,
         max_frames: int,
-    ) -> Tuple[Optional[str], str, List[Tuple[Image.Image, str]], str]:
+    ) -> Tuple[Optional[str], str, List[Tuple[Image.Image, str]], Optional[str], str]:
         if not video_file:
-            return None, "Загрузите видеофайл (MP4/AVI/MOV) для анализа.", [], "{}"
+            return None, "Загрузите видеофайл (MP4/AVI/MOV) для анализа.", [], None, "{}"
 
         mode = MODE_MAP.get(mode_label, "hybrid")
-        cfg = self._build_cfg(required_ppe, confirm_seconds, use_real_vlm=use_real_vlm)
+        cfg = self._build_cfg(required_ppe, confirm_seconds, enable_cards=(mode == "hybrid"))
 
         danger_zone = ZONE_PRESETS.get(zone_preset, ZONE_PRESETS["Стандартная рабочая зона (90% кадра)"])
         if custom_zone_json.strip():
@@ -122,14 +125,26 @@ class DemoRuntime:
             pass
 
         gallery: List[Tuple[Image.Image, str]] = []
+        card_files: List[Path] = []
         for idx, card_path in enumerate(summary.get("incident_cards", []), start=1):
             p = Path(card_path)
             if p.exists():
+                card_files.append(p)
                 ev_list = summary.get("events", [])
                 caption = f"Инцидент #{idx}"
                 if idx - 1 < len(ev_list) and ev_list[idx - 1].get("vlm_report"):
                     caption = ev_list[idx - 1]["vlm_report"].get("incident_report_ru", caption)
                 gallery.append((Image.open(p), caption))
+
+        cards_zip_path: Optional[str] = None
+        if card_files:
+            zip_out = work_dir / "incident_cards.zip"
+            with zipfile.ZipFile(zip_out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                for p in card_files:
+                    zf.write(p, arcname=f"cards/{p.name}")
+                if out_json.exists():
+                    zf.write(out_json, arcname="incidents.json")
+            cards_zip_path = str(zip_out)
 
         metrics_md = (
             f"### Результаты анализа ({mode_label})\n"
@@ -142,7 +157,7 @@ class DemoRuntime:
             f"- **Переключений статуса (Flicker):** {summary['flicker_count']}\n"
         )
         json_pretty = json.dumps(summary, ensure_ascii=False, indent=2)
-        return final_video, metrics_md, gallery, json_pretty
+        return final_video, metrics_md, gallery, cards_zip_path, json_pretty
 
 
 def build_gradio_app(
@@ -204,6 +219,11 @@ def build_gradio_app(
                 columns=2,
                 height="auto",
             )
+        with gr.Row():
+            cards_zip_out = gr.File(
+                label="Скачать все карточки нарушений и JSON-журнал (.zip)",
+                interactive=False,
+            )
         with gr.Accordion("JSON-журнал нарушений", open=False):
             json_out = gr.Code(language="json", label="incidents.json")
 
@@ -219,7 +239,7 @@ def build_gradio_app(
                 real_vlm_in,
                 max_frames_in,
             ],
-            outputs=[video_out, metrics_out, gallery_out, json_out],
+            outputs=[video_out, metrics_out, gallery_out, cards_zip_out, json_out],
         )
 
     return demo
